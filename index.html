@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>잇셈 — 숫자를 이어 합을 맞추는 퍼즐</title>
+<meta name="description" content="이웃한 숫자를 손가락으로 이어 목표 합을 맞추는 한 손 퍼즐 게임. 설치와 가입 없이 브라우저에서 바로 합니다.">
+<meta name="google-adsense-account" content="ca-pub-8214025363168207">
+<meta property="og:title" content="잇셈 — 숫자를 이어 합을 맞추는 퍼즐">
+<meta property="og:description" content="이웃한 숫자를 손가락으로 이어 목표 합을 맞추는 한 손 퍼즐 게임. 설치와 가입 없이 브라우저에서 바로 합니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yhc7213.github.io/icon-192.png">
+<link rel="canonical" href="https://yhc7213.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">잇셈</a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="guide.html">게임 방법</a>
+      <a href="tips.html">요령</a>
+      <a class="go" href="itsem/">게임 하기</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>잇셈</h1>
+        <p class="lead">숫자를 이어 합을 맞추는 퍼즐</p>
+        <p>판 위의 이웃한 숫자를 손가락으로 죽 이어서, 더한 값이 목표 수와 같아지면 손을 뗍니다. 규칙은 이것 하나입니다. 짧게 이으면 쉽지만 턴이 줄고, 길게 이으면 턴을 돌려받습니다. 그래서 매번 "더 길게 이을 길이 없을까"를 찾게 됩니다.</p>
+        <div class="cta">
+          <a class="btn" href="itsem/">지금 하기</a>
+          <small>무료 · 설치와 가입 없이 바로</small>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="board">
+          <i class="n3">3</i><i class="n5">5</i><i class="n2">2</i><i class="n4">4</i>
+          <i class="n1">1</i><i class="n2">2</i><i class="n6">6</i><i class="n1">1</i>
+          <i class="n4">4</i><i class="n1">1</i><i class="n5">5</i><i class="n3">3</i>
+          <i class="n2">2</i><i class="n6">6</i><i class="n3">3</i><i class="n5">5</i>
+          <svg viewBox="0 0 400 400"><path d="M50 50L150 150L150 250L250 250" style="stroke-width:13" /><circle cx="50" cy="50" r="13" /></svg>
+        </div>
+        <p class="board-note">3 + 2 + 1 + 5 = <b>11</b></p>
+      </div>
+    </div>
+
+    <section>
+      <h2>어떤 게임인가요</h2>
+      <p>가로 6칸, 세로 7칸짜리 판에 1부터 6까지의 숫자 타일이 깔려 있습니다. 화면 위쪽에는 <b>목표 수</b>가 하나 있습니다. 타일 하나에서 시작해 가로, 세로, 대각선으로 이웃한 타일을 차례로 지나가면 지나온 숫자가 더해집니다. 합이 목표 수와 딱 맞으면 선이 주황색으로 바뀌고, 그때 손을 떼면 이은 타일이 지워지며 위에서 새 타일이 내려옵니다.</p>
+      <p>한 번 지울 때마다 턴이 하나 줄어듭니다. 턴이 0이 되면 판이 끝납니다. 다만 5칸 이상을 한 번에 이으면 턴을 돌려받기 때문에, 같은 목표 수라도 <b>큰 숫자 둘로 끝낼지, 작은 숫자 여럿으로 길게 갈지</b>가 매번 선택이 됩니다. 계산은 덧셈뿐이지만 길을 찾는 눈이 필요한 게임입니다.</p>
+      <p>한 판은 몇 분이면 끝납니다. 한 손으로 세로 화면에서 하도록 만들었고, 하던 판은 자동으로 저장되어 언제든 이어서 할 수 있습니다.</p>
+    </section>
+
+    <section>
+      <h2>네 가지로 즐깁니다</h2>
+      <ul class="modes">
+        <li><b>스테이지</b><span>단계마다 "타일 50개 지우기", "5칸 이상 4번 잇기" 같은 목표가 있습니다. 주어진 턴 안에 채우면 다음 단계가 열리고, 턴을 많이 남길수록 별을 최대 3개까지 받습니다.</span></li>
+        <li><b>오늘의 퍼즐</b><span>날마다 판이 하나씩 나옵니다. 그날은 모든 사람이 똑같은 판에서 시작하므로 점수를 그대로 견줄 수 있습니다. 아이템 없이 겨룹니다.</span></li>
+        <li><b>끝없이</b><span>턴이 다할 때까지 점수를 쌓는 판입니다. 미션을 깨면 턴을 받고, 레벨이 오를수록 목표 수가 커집니다. 최고 점수에 따라 실마리에서 우주까지 여섯 등급이 있습니다.</span></li>
+        <li><b>도전장</b><span>아이템 없이 끝낸 판은 링크 하나로 친구에게 보낼 수 있습니다. 받은 사람은 같은 판에서 시작해 그 점수를 넘으면 이깁니다.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>이런 점에 신경 썼습니다</h2>
+      <h3>설치도 가입도 없습니다</h3>
+      <p>링크를 열면 바로 시작합니다. 휴대폰 브라우저의 "홈 화면에 추가"를 쓰면 앱처럼 아이콘이 생기고, 한 번 연 뒤에는 인터넷이 끊겨도 열립니다. 이름, 이메일, 전화번호를 묻지 않습니다.</p>
+      <h3>막히는 판이 없습니다</h3>
+      <p>지금 목표 수를 만들 길이 하나도 없으면 판이 저절로 섞입니다. 턴은 줄지 않습니다. 한참 망설이면 이을 수 있는 길 하나를 은은하게 알려 주고, 전구 버튼을 누르면 가장 길게 이을 수 있는 길을 보여 줍니다.</p>
+      <h3>점수를 속일 수 없는 순위</h3>
+      <p>오늘의 퍼즐, 끝없이, 스테이지 세 가지 순위표가 있습니다. 게임은 점수가 아니라 "어떤 순서로 이었는지"를 서버로 보내고, 서버가 같은 규칙으로 처음부터 다시 두어 점수를 계산합니다. 규칙에 맞지 않는 수가 하나라도 있으면 순위에 오르지 않습니다.</p>
+      <h3>모으고 꾸미는 재미</h3>
+      <p>판을 끝내면 구슬을 받습니다. 구슬로 힌트, 섞기, 망치, 턴 +3 같은 아이템을 사거나 타일 색과 잇는 선 색을 바꿀 수 있습니다. 날마다 들어오면 출석 보상이 커지고, 하루에 한 번 엎어 둔 타일을 뒤집는 뽑기가 있습니다.</p>
+      <div class="next">
+        <a href="guide.html">게임 방법 자세히 보기</a>
+        <a href="tips.html">점수 올리는 요령</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>새 소식</h2>
+      <ul class="log">
+        <li><time datetime="2026-12-24">2026.12.24</time><span><b>오늘의 뽑기</b>가 생겼습니다. 하루에 한 번, 엎어 둔 타일 셋 가운데 하나를 뒤집어 구슬이나 아이템을 받습니다.</span></li>
+        <li><time datetime="2026-12-24">2026.12.24</time><span><b>온라인 순위</b>가 열렸습니다. 오늘의 퍼즐 점수, 끝없이 최고 점수, 스테이지에서 모은 별로 겨룹니다.</span></li>
+        <li><time datetime="2026-12-24">2026.12.24</time><span><b>힌트 버튼</b>과 바꾸기 +1 아이템, 잇는 선 색 세 가지를 더했습니다.</span></li>
+        <li><time datetime="2026-12-24">2026.12.24</time><span><b>스테이지</b>가 기본 모드가 되었습니다. 구슬, 상점, 아이템, 출석 보상, 도전장도 함께 들어왔습니다.</span></li>
+        <li><time datetime="2026-12-24">2026.12.24</time><span>잇셈을 처음 공개했습니다.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 것</h2>
+      <dl class="faq">
+        <dt>돈이 드나요?</dt>
+        <dd>무료입니다. 설치도 가입도 필요 없습니다.</dd>
+        <dt>어떤 기기에서 되나요?</dt>
+        <dd>안드로이드와 아이폰의 브라우저, 컴퓨터의 브라우저에서 됩니다. 세로로 든 휴대폰에 맞춰 만들었고, 컴퓨터에서는 마우스로 끌어서 잇습니다.</dd>
+        <dt>하던 판과 구슬은 어디에 저장되나요?</dt>
+        <dd>그 기기의 브라우저 안에만 저장됩니다. 그래서 브라우저 데이터를 지우거나 다른 기기에서 열면 처음부터 시작합니다. 온라인 순위에 올라간 기록만 서버에 남습니다.</dd>
+        <dt>순위에 내 이름이 어떻게 보이나요?</dt>
+        <dd>설정에 적은 이름이 8자까지 보입니다. 비워 두면 "익명"으로 보입니다. 언제든 바꿀 수 있습니다.</dd>
+        <dt>인터넷이 없어도 되나요?</dt>
+        <dd>한 번 연 뒤에는 연결이 없어도 게임을 할 수 있습니다. 그동안 끝낸 판의 기록은 기기에 두었다가 다음에 연결됐을 때 순위 서버로 보냅니다.</dd>
+        <dt>아이템을 쓰면 순위에서 불리한가요?</dt>
+        <dd>오늘의 퍼즐은 누구도 아이템을 쓸 수 없고, 끝없이 순위에는 아이템과 이어하기 없이 끝낸 판만 오릅니다. 스테이지는 아이템을 써도 별을 그대로 인정합니다.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="바닥 메뉴">
+      <a href="./">소개</a>
+      <a href="guide.html">게임 방법</a>
+      <a href="tips.html">요령</a>
+      <a href="itsem/">게임 하기</a>
+      <a href="itsem/privacy.html">개인정보 처리 안내</a>
+      <a href="https://github.com/yhc7213/itsem/issues" rel="noopener">문의</a>
+    </nav>
+    <p>잇셈은 혼자 만드는 작은 퍼즐 게임입니다. 고칠 점이나 바라는 점이 있으면 문의에 남겨 주세요.</p>
+  </footer>
+</div>
+</body>
+</html>
