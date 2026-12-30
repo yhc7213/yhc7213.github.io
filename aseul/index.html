@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0d111c">
+  <meta name="description" content="간발의 차로 피할수록 점수가 커지는 반응속도 게임">
+  <title>간발 — 아슬아슬 피하기 액션</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" data-screen="home">
+
+    <div class="top">
+      <div class="home-top">
+        <div class="home-bar">
+          <button class="chip" id="rankChip" aria-label="등급과 순위"><i class="medal"></i><span id="rankName">새싹</span></button>
+          <div class="home-bar-right" style="display:flex;gap:8px;align-items:center">
+            <button class="chip" id="langBtn" data-no-i18n aria-label="언어 전환">EN</button>
+            <button class="chip gold" id="walletChip" aria-label="조각 · 상점 열기"><i class="gem"></i><span id="walletNum">0</span></button>
+          </div>
+        </div>
+        <h1 class="logo">간발</h1>
+        <p class="genre">아슬아슬 피하기 액션</p>
+        <p class="tagline">간발의 차로 피할수록, 더 높이</p>
+      </div>
+
+      <div class="hud">
+        <div class="score">
+          <span id="score">0</span>
+          <small id="combo"></small>
+        </div>
+        <div class="stage-box">
+          <div class="stage-pill" id="stagePill">스테이지 1</div>
+          <div class="stagebar"><i id="stageFill"></i></div>
+        </div>
+        <button class="icon-btn" id="pauseBtn" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="board" aria-label="게임 판"></canvas>
+      <div class="banner" id="banner" aria-live="polite">
+        <small id="bannerTop"></small>
+        <strong id="bannerMain"></strong>
+        <span id="bannerSub"></span>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="home-bottom">
+        <div class="loadout" id="loadout" aria-label="가져갈 아이템"></div>
+        <button class="btn primary" id="playBtn">플레이</button>
+        <div class="row">
+          <button class="btn" id="dailyBtn">오늘의 판 <small id="dailyNote"></small></button>
+          <button class="btn" id="rankBtn">순위 <small id="rankNote"></small></button>
+        </div>
+        <nav class="links">
+          <button class="link" id="shopBtn">상점</button>
+          <button class="link" id="missionBtn">임무 <small id="missionNote"></small></button>
+          <button class="link" id="howBtn">방법</button>
+          <button class="link" id="settingsBtn">설정</button>
+        </nav>
+        <p class="best" id="homeBest"></p>
+      </div>
+
+      <div class="game-bottom">
+        <div class="status">
+          <div class="meter">
+            <span class="label">목숨</span>
+            <div class="lives" id="lives"></div>
+          </div>
+          <div class="meter mid">
+            <span class="label">조각</span>
+            <div class="run-shards"><i class="gem"></i><span id="runShards">0</span></div>
+          </div>
+          <div class="meter right">
+            <span class="label">방패 <em id="shieldHint">톡</em></span>
+            <div class="shield">
+              <div class="gauge"><b id="gaugeFill"></b></div>
+              <div class="pips" id="pips"></div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="hint"></p>
+      </div>
+    </div>
+
+    <section class="sheet" id="pause" role="dialog" aria-modal="true" aria-label="잠깐 멈춤" hidden>
+      <div class="card">
+        <h2>잠깐 멈춤</h2>
+        <p class="hint pc-keys">WASD / ↑ ← ↓ →　·　Space　·　Esc / P</p>
+        <button class="btn primary" id="resumeBtn">계속하기</button>
+        <button class="btn" id="restartBtn">다시 시작</button>
+        <button class="btn" id="quitBtn">홈으로</button>
+        <div class="toggles">
+          <label><input type="checkbox" data-set="sound"> 소리</label>
+          <label><input type="checkbox" data-set="vibe"> 진동</label>
+          <label><input type="checkbox" data-set="shake"> 흔들림</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="result" role="dialog" aria-modal="true" aria-label="결과" hidden>
+      <div class="card">
+        <p class="eyebrow" id="resMode">클래식</p>
+        <h2 id="resTitle">여기까지!</h2>
+        <p id="resCause" class="hint" hidden></p>
+        <div class="big" id="resScore">0</div>
+        <p class="best" id="resBest"></p>
+        <p class="verdict" id="resVerdict" hidden></p>
+        <dl class="stats">
+          <div><dt>스테이지</dt><dd id="resStage">1</dd></div>
+          <div><dt>버틴 시간</dt><dd id="resTime">0:00</dd></div>
+          <div><dt>스치기</dt><dd><span id="resGraze">0</span> <small id="resClosest"></small></dd></div>
+          <div><dt>최고 연속</dt><dd id="resCombo">0</dd></div>
+        </dl>
+        <div class="earn">
+          <div class="earn-main"><i class="gem"></i><b id="resEarn">+0</b><small id="resEarnNote"></small></div>
+          <ul class="gains" id="resGains"></ul>
+        </div>
+        <button class="btn ad" id="adDoubleBtn" hidden><i class="play"></i>광고 보고 조각 2배 <b id="adDoubleNum"></b></button>
+        <button class="btn primary" id="againBtn">다시 하기</button>
+        <div class="row">
+          <button class="btn" id="shareBtn">공유</button>
+          <button class="btn" id="homeBtn">홈</button>
+        </div>
+        <button class="btn" id="replayBtn" hidden>방금 판 리플레이 보기</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="continue" role="dialog" aria-modal="true" aria-label="이어하기" hidden>
+      <div class="card">
+        <p class="eyebrow">아깝다!</p>
+        <h2>한 번 더 버틸까요?</h2>
+        <p class="best" id="contScore"></p>
+        <div class="timebar"><i id="contBar"></i></div>
+        <button class="btn primary ad" id="contAdBtn"><i class="play"></i>광고 보고 이어하기</button>
+        <button class="btn" id="contNoBtn">그만하기</button>
+        <p class="foot">목숨 하나로 그 자리에서 이어집니다 · 한 판에 한 번</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="shop" role="dialog" aria-modal="true" aria-label="상점" hidden>
+      <div class="card tall">
+        <div class="card-head">
+          <h2>상점</h2>
+          <span class="chip gold still"><i class="gem"></i><span id="shopWallet">0</span></span>
+        </div>
+        <div class="seg" role="tablist" aria-label="상점 종류">
+          <button data-shop-tab="up">강화</button>
+          <button data-shop-tab="item">아이템</button>
+          <button data-shop-tab="look">꾸미기</button>
+        </div>
+        <button class="adrow" id="shopAd" hidden><i class="play"></i><span>광고 보고 조각 <b>+40</b></span><small id="shopAdNote"></small></button>
+        <div class="list" id="shopList"></div>
+        <p class="foot" id="shopFoot"></p>
+        <button class="btn primary" data-close>닫기</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="rank" role="dialog" aria-modal="true" aria-label="순위" hidden>
+      <div class="card tall">
+        <div class="card-head">
+          <h2>순위</h2>
+          <span class="chip still"><i class="medal"></i><span id="rankSheetName">새싹</span></span>
+        </div>
+        <div class="seg two" role="tablist" aria-label="순위 종류">
+          <button data-rank-tab="daily">오늘의 판</button>
+          <button data-rank-tab="mine">내 기록</button>
+        </div>
+        <div class="list" id="rankList"></div>
+        <p class="foot" id="rankFoot"></p>
+        <div class="row">
+          <button class="btn" id="rankPlayBtn">오늘의 판 하기</button>
+          <button class="btn primary" data-close>닫기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="missions" role="dialog" aria-modal="true" aria-label="임무" hidden>
+      <div class="card tall">
+        <h2>임무</h2>
+        <p class="eyebrow">출석 · 7일을 이으면 큰 보상</p>
+        <div class="attend" id="attendRow"></div>
+        <p class="eyebrow">오늘의 임무 · 판이 끝나면 바로 받습니다</p>
+        <div class="list" id="missionList"></div>
+        <button class="btn primary" data-close>닫기</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="duel" role="dialog" aria-modal="true" aria-label="도전장" hidden>
+      <div class="card">
+        <p class="eyebrow">도전장이 왔어요</p>
+        <h2 id="duelTitle">친구의 기록</h2>
+        <div class="big" id="duelScore">0</div>
+        <p class="best">같은 판, 같은 규칙 · 강화와 아이템 없이 겨룹니다</p>
+        <button class="btn primary" id="duelGoBtn">받아들이기</button>
+        <button class="btn" data-close>나중에</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="pact" role="dialog" aria-modal="true" aria-label="도박 각인" hidden>
+      <div class="card">
+        <p class="eyebrow">도박 각인 · 클래식 전용</p>
+        <h2>위험과 보상을 고르세요</h2>
+        <div class="pact-list" id="pactList"></div>
+        <button class="btn" id="pactSkipBtn">이번엔 건너뛰기</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="how" role="dialog" aria-modal="true" aria-label="방법" hidden>
+      <div class="card tall">
+        <h2>방법</h2>
+        <ol class="rules">
+          <li data-i18n-html><b>밀어서 한 칸.</b> 화면 아무 데나 밀면 그 방향으로 한 칸 움직입니다. WASD 또는 방향키를 누르면 한 칸, 길게 누르면 연속 이동합니다.</li>
+          <li data-i18n-html><b class="c-danger">빨갛게 차오르는 칸</b>은 곧 터집니다. 다 차기 전에 벗어나세요.</li>
+          <li data-i18n-html><b class="c-hot">늦게 피할수록 점수가 큽니다.</b> 스침 → 아슬 → 간발. 연달아 성공하면 배수가 붙습니다.</li>
+          <li data-i18n-html>스칠 때마다 게이지가 차서 <b class="c-mint">방패</b>가 생깁니다. 화면을 톡 치면 잠깐 무적. 키보드는 스페이스.</li>
+          <li data-i18n-html><b class="c-hot">간발 패링!</b> 폭발 직전(0.16초 안)에 방패로 막아내면 주변 위협을 역폭발시키며 큰 점수와 조각, 게이지를 되돌려받습니다.</li>
+          <li data-i18n-html><b>도박 각인</b>: 클래식에서는 3스테이지마다 위험과 보상이 함께 붙은 각인을 하나 골라 빌드를 바꿀 수 있습니다.</li>
+          <li data-i18n-html>판 위에 떨어진 것은 밟으면 내 것. <b class="c-hot">조각</b>, <b class="c-mint">방패</b>, <b class="c-cool">느리게</b>, <b>싹쓸이</b>가 있습니다.</li>
+          <li data-i18n-html>모은 <b class="c-hot">조각</b>으로 상점에서 강화하고, 아이템을 사고, 말과 판을 꾸밉니다.</li>
+          <li data-i18n-html><b>오늘의 판</b>과 <b>도전장</b>은 모두 같은 판에서 강화·아이템 없이 겨룹니다.</li>
+        </ol>
+        <button class="btn primary" data-close>알겠어요</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="settings" role="dialog" aria-modal="true" aria-label="설정" hidden>
+      <div class="card">
+        <h2>설정</h2>
+        <div class="toggles col">
+          <label><input type="checkbox" data-set="sound"> 소리</label>
+          <label><input type="checkbox" data-set="vibe"> 진동</label>
+          <label><input type="checkbox" data-set="shake"> 화면 흔들림</label>
+        </div>
+        <div class="seg" id="themeSeg" role="group" aria-label="화면 색">
+          <button data-theme-set="auto">기기 따라</button>
+          <button data-theme-set="light">밝게</button>
+          <button data-theme-set="dark">어둡게</button>
+        </div>
+        <div class="seg two" id="langSeg" role="group" aria-label="언어">
+          <button data-lang-set="ko" data-no-i18n>한국어</button>
+          <button data-lang-set="en" data-no-i18n>English</button>
+        </div>
+        <label class="field">
+          <span>이름 · 순위표와 도전장에 보입니다</span>
+          <input id="nameInput" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="비워 두면 익명">
+        </label>
+        <a class="plain-link" href="privacy.html" target="_blank" rel="noopener">개인정보 안내</a>
+        <button class="btn primary" data-close>닫기</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
