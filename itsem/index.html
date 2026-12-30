@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>잇셈 — 숫자 잇기 퍼즐</title>
+<meta name="claude:search" content="잇셈은 한 손으로 하는 숫자 잇기 퍼즐 게임입니다. 6×7 판에서 이웃한 숫자 타일을 손가락으로 끌어 이어 합이 목표 수와 같아지면 지워지고, 길게 이을수록 점수가 커지고 턴을 돌려받습니다. 연속 보너스와 미션, 목표 바꾸기, 등급, 구슬로 사는 아이템과 타일 색, 친구에게 보내는 도전장이 있고 목표를 채우며 단계를 올라가는 스테이지, 점수를 겨루는 끝없이 모드, 날짜마다 같은 판이 나오는 오늘의 퍼즐을 고를 수 있습니다. 종이색 바탕에 민트에서 보라로 진해지는 입체 타일과 산호색 선을 쓴 미니멀한 화면입니다. 캐주얼 퍼즐, 숫자 합 맞추기, 링크 퍼즐, number link sum puzzle game.">
+<meta name="description" content="숫자를 이어 목표 합을 맞추는 미니멀 퍼즐">
+<meta name="google-adsense-account" content="ca-pub-8214025363168207">
+<meta name="theme-color" content="#F4F1EA" id="meta-theme">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="잇셈">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 홈 -->
+  <section id="home" class="screen is-active">
+    <div class="home-top">
+      <div class="rank-pill" id="rank-pill"><i></i><span id="rank-pill-name">실마리</span></div>
+      <div class="home-right">
+        <button class="bead-pill draw-pill" id="btn-draw" aria-label="오늘의 뽑기"><i class="tile-ic"></i><span>뽑기</span></button>
+        <button class="bead-pill" id="btn-shop" aria-label="상점 열기"><i class="bead"></i><b data-beads>0</b><span>상점</span></button>
+        <button class="bead-pill" id="btn-lang" data-i18n-skip aria-label="언어 전환" style="padding:0 9px;font-weight:700">EN</button>
+        <button class="icon-btn" id="home-settings" aria-label="설정">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2.2" /><circle cx="8" cy="17" r="2.2" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="home-hero">
+      <h1 class="logo">잇셈</h1>
+      <p class="tagline">숫자를 이어 합을 맞추는 퍼즐</p>
+    </div>
+
+    <div class="demo" aria-hidden="true"><canvas id="demo-board"></canvas></div>
+
+    <div class="home-actions">
+      <button class="btn primary stage-btn" id="btn-play">
+        <span id="play-label">스테이지 1</span>
+        <span class="play-sub" id="play-sub"></span>
+      </button>
+      <div class="duo">
+        <button class="btn card" id="btn-daily">
+          <span class="card-title">오늘의 퍼즐</span>
+          <span class="card-sub" id="daily-sub">모두 같은 판</span>
+        </button>
+        <button class="btn card" id="btn-endless">
+          <span class="card-title">끝없이</span>
+          <span class="card-sub" id="endless-sub">점수를 겨루는 판</span>
+        </button>
+      </div>
+      <div class="rank-card">
+        <div class="rank-row">
+          <span class="rank-name"><b id="rank-name">실마리</b><span id="rank-next">매듭까지 5,000점</span></span>
+          <span class="rank-best">최고 <b id="home-best">0</b></span>
+        </div>
+        <i class="rank-bar"><b id="rank-fill"></b></i>
+      </div>
+      <div class="links">
+        <button class="link-btn" id="btn-lb" hidden>순위</button>
+        <button class="link-btn" id="btn-stages">스테이지 목록</button>
+        <button class="link-btn" id="btn-how">게임 방법</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game" class="screen">
+    <header class="topbar">
+      <div class="top-side">
+        <button class="icon-btn" id="btn-pause" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+        </button>
+      </div>
+      <div class="level-box">
+        <span class="mode" id="mode-label">스테이지 1</span>
+        <div class="pips" id="pips"></div>
+      </div>
+      <div class="top-side right">
+        <button class="icon-btn bag" id="btn-hint" aria-label="힌트">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 17.6h5.4M10.4 20.4h3.2" /><path d="M12 3.6a5.9 5.9 0 0 0-3.5 10.6c.6.5.8 1 .8 1.7h5.4c0-.7.2-1.2.8-1.7A5.9 5.9 0 0 0 12 3.6z" /></svg>
+          <span class="bag-count" id="hint-count"></span>
+        </button>
+        <button class="icon-btn bag" id="btn-items" aria-label="아이템">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.5h11.6l1.1 10.5H5.1z" /><path d="M9 8.5V7.2a3 3 0 0 1 6 0v1.3" /></svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hud">
+      <div class="stat">
+        <span class="stat-label">점수</span>
+        <span class="stat-value" id="score">0</span>
+        <span class="streak" id="streak">연속 ×1.5</span>
+      </div>
+      <div class="target-wrap">
+        <div class="target" id="target" data-state="idle">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-bg" cx="50" cy="50" r="44" />
+            <circle class="ring-fg" id="ring" cx="50" cy="50" r="44" />
+          </svg>
+          <span class="target-label">목표</span>
+          <span class="target-num" id="target-num">12</span>
+        </div>
+        <button class="swap" id="btn-swap" aria-label="다음 목표와 바꾸기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h11l-3-3M17 16H6l3 3" /></svg>
+          <span>다음 <b id="next-num">14</b></span>
+          <span class="charges" id="swap-charges"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <div class="stat right">
+        <span class="stat-label">남은 턴</span>
+        <span class="stat-value" id="moves">12</span>
+        <span class="delta" id="moves-delta"></span>
+      </div>
+    </div>
+
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board"></canvas>
+      <div class="chip" id="chip" data-state="progress"></div>
+      <div class="banner" id="banner"><b id="banner-main"></b><span id="banner-sub"></span></div>
+    </div>
+
+    <footer class="foot">
+      <div class="missions" id="missions"></div>
+      <div class="coach" id="coach" hidden></div>
+      <button class="coach aim" id="aim" hidden>깰 타일을 누르세요 · <b>취소</b></button>
+    </footer>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- 메뉴 · 설정 -->
+  <div class="sheet" id="sheet-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="grab"></div>
+    <h2 id="menu-title">일시정지</h2>
+    <div class="sheet-actions" id="menu-actions">
+      <button class="btn primary" id="menu-resume">계속하기</button>
+      <div class="row">
+        <button class="btn soft" id="menu-restart">다시 시작</button>
+        <button class="btn soft" id="menu-home">홈으로</button>
+      </div>
+      <button class="btn quiet" id="menu-how">게임 방법</button>
+    </div>
+    <div class="settings">
+      <div class="set-row">
+        <label for="set-name">이름</label>
+        <input class="name-input" id="set-name" type="text" maxlength="8" placeholder="도전장과 순위에 보일 이름" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      </div>
+      <div class="set-row">
+        <span>소리</span>
+        <button class="switch" id="set-sound" role="switch" aria-checked="true" aria-label="소리"><i></i></button>
+      </div>
+      <div class="set-row">
+        <span>진동</span>
+        <button class="switch" id="set-haptic" role="switch" aria-checked="true" aria-label="진동"><i></i></button>
+      </div>
+      <div class="set-row">
+        <span>화면 흔들림</span>
+        <button class="switch" id="set-shake" role="switch" aria-checked="true" aria-label="화면 흔들림"><i></i></button>
+      </div>
+      <div class="set-row">
+        <span>화면 색</span>
+        <div class="seg" id="set-theme" role="radiogroup" aria-label="화면 색">
+          <button data-v="auto" role="radio">자동</button>
+          <button data-v="light" role="radio">밝게</button>
+          <button data-v="dark" role="radio">어둡게</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <span>언어</span>
+        <div class="seg" id="set-lang" role="radiogroup" aria-label="언어">
+          <button data-v="ko" role="radio" data-i18n-skip>한국어</button>
+          <button data-v="en" role="radio" data-i18n-skip>English</button>
+        </div>
+      </div>
+    </div>
+    <a class="link-btn privacy" href="privacy.html" target="_blank" rel="noopener">개인정보 처리 안내</a>
+    <button class="btn quiet" id="menu-close">닫기</button>
+  </div>
+
+  <!-- 결과 -->
+  <div class="sheet" id="sheet-over" role="dialog" aria-modal="true" aria-labelledby="over-title">
+    <div class="grab"></div>
+    <p class="over-kicker" id="over-kicker">클래식</p>
+    <h2 id="over-title">게임 끝</h2>
+    <div class="over-stars" id="over-stars" hidden><i></i><i></i><i></i></div>
+    <div class="over-score">
+      <b id="over-score">0</b>
+      <span class="badge" id="over-badge" hidden>최고 기록</span>
+    </div>
+    <p class="over-best" id="over-best">최고 점수 0</p>
+    <button class="over-lb" id="over-lb" hidden></button>
+    <div class="over-rank" id="over-rank">
+      <div class="rank-row">
+        <span class="rank-name"><b id="over-rank-name">실마리</b><span id="over-rank-next">매듭까지 5,000점</span></span>
+        <span class="badge" id="over-rank-up" hidden>등급 상승</span>
+      </div>
+      <i class="rank-bar"><b id="over-rank-fill"></b></i>
+    </div>
+    <div class="over-stats">
+      <div><b id="over-clears">0</b><span>지운 횟수</span></div>
+      <div><b id="over-chain">0</b><span>가장 긴 연결</span></div>
+      <div><b id="over-streak">0</b><span>최고 연속</span></div>
+      <div><b id="over-missions">0</b><span id="over-missions-label">미션</span></div>
+    </div>
+    <div class="over-beads">
+      <span class="beads big"><i class="bead"></i><b id="over-beads">+0</b></span>
+      <span class="over-beads-sub" id="over-beads-sub"></span>
+      <button class="btn mini ad" id="over-double" hidden>광고 보고 2배</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="over-again">다시 하기</button>
+      <div class="row">
+        <button class="btn soft" id="over-share">결과 공유</button>
+        <button class="btn soft" id="over-home">홈으로</button>
+      </div>
+      <button class="btn quiet" id="over-replay" hidden>풀이 다시 보기</button>
+    </div>
+  </div>
+
+  <!-- 스테이지 목록 -->
+  <div class="sheet tall" id="sheet-stages" role="dialog" aria-modal="true" aria-labelledby="stages-title">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="stages-title">스테이지</h2>
+      <span class="beads"><i class="star-ic"></i><b id="stages-stars">0</b></span>
+    </div>
+    <div class="stage-grid" id="stage-grid"></div>
+    <button class="btn quiet" id="stages-close">닫기</button>
+  </div>
+
+  <!-- 온라인 순위 -->
+  <div class="sheet tall" id="sheet-lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="lb-title">순위</h2>
+      <span class="lb-total" id="lb-total"></span>
+    </div>
+    <div class="seg lb-tabs" id="lb-tabs" role="radiogroup" aria-label="순위 종류">
+      <button data-v="daily" role="radio">오늘의 퍼즐</button>
+      <button data-v="endless" role="radio">끝없이</button>
+      <button data-v="stage" role="radio">스테이지</button>
+    </div>
+    <p class="note" id="lb-sub"></p>
+    <ol class="lb-list" id="lb-list"></ol>
+    <div class="lb-mine" id="lb-mine" hidden></div>
+    <div class="set-row lb-name-row">
+      <label for="lb-name">순위에 보일 이름</label>
+      <input class="name-input" id="lb-name" type="text" maxlength="8" placeholder="비워 두면 익명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    </div>
+    <p class="note">순위에는 이 이름과 기록만 올라갑니다. 기록은 둔 수를 서버에서 다시 두어 확인합니다.</p>
+    <button class="btn quiet" id="lb-close">닫기</button>
+  </div>
+
+  <!-- 아이템 (게임 중) -->
+  <div class="sheet" id="sheet-items" role="dialog" aria-modal="true" aria-labelledby="items-title">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="items-title">아이템</h2>
+      <span class="beads"><i class="bead"></i><b data-beads>0</b></span>
+    </div>
+    <div class="list" id="item-list"></div>
+    <p class="note">아이템마다 한 판에 3번까지 쓸 수 있어요. 가진 게 없으면 구슬로 바로 사서 씁니다.</p>
+    <button class="btn quiet" id="items-close">닫기</button>
+  </div>
+
+  <!-- 이어하기 -->
+  <div class="sheet" id="sheet-cont" role="dialog" aria-modal="true" aria-labelledby="cont-title">
+    <div class="grab"></div>
+    <p class="over-kicker">지금 <b id="cont-score">0</b>점</p>
+    <h2 id="cont-title">턴이 다 떨어졌어요</h2>
+    <p class="note center">5턴을 받아 이 판을 이어갈 수 있어요. 한 판에 한 번만 됩니다.</p>
+    <div class="sheet-actions">
+      <button class="btn primary" id="cont-buy"><i class="bead"></i><span id="cont-price">150</span>&nbsp;· 이어하기</button>
+      <button class="btn soft ad" id="cont-ad" hidden>광고 보고 이어하기</button>
+      <button class="btn quiet" id="cont-no">그만하기</button>
+    </div>
+  </div>
+
+  <!-- 상점 -->
+  <div class="sheet tall" id="sheet-shop" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="shop-title">상점</h2>
+      <span class="beads"><i class="bead"></i><b data-beads>0</b></span>
+    </div>
+    <button class="btn soft ad" id="shop-ad" hidden>광고 보고 구슬 50개 받기</button>
+    <h3 class="sub" id="shop-pay-head" hidden>구슬 채우기</h3>
+    <div class="list" id="shop-pay" hidden></div>
+    <h3 class="sub">아이템</h3>
+    <div class="list" id="shop-items"></div>
+    <h3 class="sub">타일 색</h3>
+    <div class="list" id="shop-themes"></div>
+    <h3 class="sub">잇는 선 색</h3>
+    <div class="list" id="shop-lines"></div>
+    <p class="note">구슬은 판을 끝낼 때마다 점수 200점에 1개, 미션 하나에 3개씩 받습니다. 출석, 오늘의 뽑기, 등급 상승, 오늘의 퍼즐 첫 도전, 도전장 승리로도 받습니다.</p>
+    <button class="btn quiet" id="shop-close">닫기</button>
+  </div>
+
+  <!-- 출석 -->
+  <div class="sheet" id="sheet-attend" role="dialog" aria-modal="true" aria-labelledby="attend-title">
+    <div class="grab"></div>
+    <h2 id="attend-title">출석 보상</h2>
+    <p class="note" id="attend-sub">하루도 빠지지 않으면 보상이 점점 커져요</p>
+    <div class="attend" id="attend-track"></div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="attend-claim">받기</button>
+      <button class="btn soft ad" id="attend-x2" hidden>광고 보고 구슬 2배로 받기</button>
+    </div>
+  </div>
+
+  <!-- 오늘의 뽑기 -->
+  <div class="sheet" id="sheet-draw" role="dialog" aria-modal="true" aria-labelledby="draw-title">
+    <div class="grab"></div>
+    <h2 id="draw-title">오늘의 뽑기</h2>
+    <p class="note" id="draw-sub">타일 하나를 골라 뒤집으세요.</p>
+    <div class="draw" id="draw-tiles">
+      <button class="draw-tile" aria-label="첫째 타일"><span class="back">?</span><span class="face"></span></button>
+      <button class="draw-tile" aria-label="둘째 타일"><span class="back">?</span><span class="face"></span></button>
+      <button class="draw-tile" aria-label="셋째 타일"><span class="back">?</span><span class="face"></span></button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn soft ad" id="draw-ad" hidden>광고 보고 한 번 더</button>
+      <button class="btn quiet" id="draw-close">닫기</button>
+    </div>
+  </div>
+
+  <!-- 도전장 -->
+  <div class="sheet" id="sheet-duel" role="dialog" aria-modal="true" aria-labelledby="duel-title">
+    <div class="grab"></div>
+    <p class="over-kicker">도전장이 왔어요</p>
+    <h2 id="duel-title">친구의 12,340점</h2>
+    <p class="note center">같은 판에서 시작해 이 점수를 넘으면 이깁니다. 아이템 없이 겨뤄요.</p>
+    <div class="sheet-actions">
+      <button class="btn primary" id="duel-go">도전 받기</button>
+      <button class="btn quiet" id="duel-no">나중에</button>
+    </div>
+  </div>
+
+  <!-- 방법 -->
+  <div class="sheet tall" id="sheet-how" role="dialog" aria-modal="true" aria-labelledby="how-title">
+    <div class="grab"></div>
+    <h2 id="how-title">게임 방법</h2>
+    <ol class="how">
+      <li><b>스테이지</b><span>단계마다 목표가 있습니다. 주어진 턴 안에 목표를 채우면 다음 단계가 열리고, 턴을 많이 남길수록 별을 더 받습니다. 단계가 오를수록 목표가 커집니다.</span></li>
+      <li><b>잇기</b><span>이웃한 숫자를 손가락으로 끌어 이으세요. 가로, 세로, 대각선 모두 됩니다.</span></li>
+      <li><b>맞추기</b><span>합이 목표와 같아지면 선이 주황색으로 바뀝니다. 그때 손을 떼면 지워집니다.</span></li>
+      <li><b>턴</b><span>한 번 지울 때마다 1턴이 줄어듭니다. 0이 되면 끝납니다.</span></li>
+      <li><b>길게 잇기</b><span>5칸은 +1턴, 6칸은 +2턴, 7칸 이상은 +3턴을 돌려받습니다. 점수도 길수록 훨씬 커집니다.</span></li>
+      <li><b>매듭 (닫힌 고리)</b><span>4칸 이상으로 목표 합을 맞춘 뒤 <b>시작 타일로 돌아와 고리를 닫으면</b> 매듭이 됩니다. 점수가 ×1.5배가 되고 턴을 +1 더 돌려받으며, 고리 안쪽 돌이 한꺼번에 깨지고 큰 숫자가 작게 다듬어집니다.</span></li>
+      <li><b>연속</b><span>4칸 이상을 연달아 이으면 점수 배수가 ×1.5, ×2로 올라 최대 ×3까지 갑니다. 3칸 이하로 지우면 처음으로 돌아갑니다.</span></li>
+      <li><b>미션</b><span>끝없이와 오늘의 퍼즐에서는 판 아래에 미션이 항상 3개 있습니다. 하나를 깨면 턴을 받고 새 미션이 채워집니다.</span></li>
+      <li><b>바꾸기</b><span>목표 아래 버튼을 누르면 지금 목표와 다음 목표를 맞바꿉니다. 2번으로 시작하고, 끝없이와 오늘의 퍼즐에서는 레벨이 오를 때마다 1번씩 채워집니다.</span></li>
+      <li><b>별과 돌</b><span>6칸 이상 이으면 별 타일이 생깁니다. 0으로 세고 함께 지우면 점수가 2배입니다. 돌 타일은 이을 수 없고, 바로 옆 타일을 지우면 깨집니다.</span></li>
+      <li><b>막힌 판</b><span>지금 목표를 만들 길이 하나도 없으면 판이 저절로 섞입니다. 턴은 줄지 않습니다. 길이 한두 개뿐일 때는 잠시 기다리면 그중 하나를 알려 줍니다.</span></li>
+      <li><b>힌트</b><span>화면 오른쪽 위 전구를 누르면 지금 가장 길게 이을 수 있는 길을 보여 줍니다. 힌트가 없으면 구슬 15개로 바로 봅니다. 스테이지와 끝없이에서 씁니다.</span></li>
+      <li><b>구슬과 아이템</b><span>판을 끝내면 구슬을 받습니다. 구슬로 힌트, 섞기, 망치, 턴 +3, 바꾸기 +1 아이템과 타일 색, 잇는 선 색을 살 수 있습니다. 아이템은 스테이지와 끝없이에서 쓰고, 화면 오른쪽 위 가방에 있습니다.</span></li>
+      <li><b>오늘의 뽑기</b><span>홈 화면의 뽑기에서 하루에 한 번, 엎어 둔 타일 셋 가운데 하나를 뒤집어 구슬이나 아이템을 받습니다.</span></li>
+      <li><b>도전장</b><span>아이템 없이 끝낸 판은 결과 화면에서 도전장으로 보낼 수 있습니다. 받은 사람은 같은 판에서 시작해 점수를 겨룹니다.</span></li>
+      <li id="how-lb" hidden><b>순위</b><span>오늘의 퍼즐 점수, 아이템 없이 끝낸 끝없이 최고 점수, 스테이지에서 모은 별로 다른 사람들과 순위를 겨룹니다. 홈 화면의 순위에서 봅니다.</span></li>
+    </ol>
+    <button class="btn primary" id="how-close">알겠어요</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 광고·결제 연결 전, 흐름을 시험할 때만 뜨는 자리 표시 (?ads=test, ?pay=test) -->
+  <div class="ad-test" id="ad-test" role="dialog" aria-modal="true" aria-label="시험용 화면">
+    <div class="ad-test-card">
+      <span class="ad-test-tag">시험용</span>
+      <b id="ad-test-title">광고가 나올 자리</b>
+      <p id="ad-test-text">아직 광고가 연결되지 않았어요. 실제 광고가 아닙니다.</p>
+      <span id="ad-test-count"></span>
+      <button class="btn primary" id="ad-test-ok" hidden>확인</button>
+      <button class="btn soft" id="ad-test-close">건너뛰기</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
